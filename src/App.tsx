@@ -3,6 +3,8 @@ import { HomePage } from './components/HomePage';
 import { LoginPage } from './components/LoginPage';
 import { RegisterPage } from './components/RegisterPage';
 import { Dashboard } from './components/Dashboard';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { Toaster } from 'sonner';
 
 export interface FootprintData {
   transport: {
@@ -44,5 +46,12 @@ export default function App() {
     }
   };
 
-  return <div className="min-h-screen">{renderPage()}</div>;
+  return (
+    <ThemeProvider>
+      <div className="min-h-screen">
+        {renderPage()}
+        <Toaster position="top-right" richColors />
+      </div>
+    </ThemeProvider>
+  );
 }

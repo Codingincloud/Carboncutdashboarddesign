@@ -1,15 +1,22 @@
-import { useState } from 'react';
-import { Header } from './Header';
+import { useState, useEffect } from 'react';
 import { InputCard } from './InputCard';
 import { ResultsCard } from './ResultsCard';
 import { FootprintData } from '../App';
-import { LogOut } from 'lucide-react';
+import { LogOut, Sun, Moon, TrendingDown, Users, Award, TreePine, DollarSign, Sparkles } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
+import { AnimatedBackground } from './AnimatedBackground';
+import { StatsCounter } from './StatsCounter';
+import { AchievementBadge } from './AchievementBadge';
+import { motion, AnimatePresence } from 'motion/react';
+import { toast } from 'sonner';
+import confetti from 'canvas-confetti';
 
 interface DashboardProps {
   onLogout: () => void;
 }
 
 export function Dashboard({ onLogout }: DashboardProps) {
+  const { theme, toggleTheme } = useTheme();
   const [footprintData, setFootprintData] = useState<FootprintData>({
     transport: {
       carKm: 0,
@@ -20,56 +27,347 @@ export function Dashboard({ onLogout }: DashboardProps) {
   });
 
   const [showResults, setShowResults] = useState(false);
+  const [totalEmissions, setTotalEmissions] = useState(0);
+  const [showStats, setShowStats] = useState(true);
 
-  const handleCalculate = () => {
-    setShowResults(true);
+  // Global stats (simulated)
+  const globalStats = {
+    totalUsers: 24567,
+    totalCO2Saved: 156789,
+    averageFootprint: 12.4,
+    treesEquivalent: 8432,
   };
 
+  const handleCalculate = () => {
+    // Calculate total
+    const carEmissions = footprintData.transport.carKm * 0.2;
+    const publicTransportEmissions = footprintData.transport.publicTransportKm * 0.05;
+    const transportTotal = carEmissions + publicTransportEmissions;
+    
+    const foodEmissions = {
+      'meat-heavy': 7,
+      'vegetarian': 3,
+      'vegan': 1,
+      '': 0,
+    }[footprintData.food] || 0;
+    
+    const energyEmissions = {
+      'low': 3,
+      'medium': 6,
+      'high': 12,
+      '': 0,
+    }[footprintData.homeEnergy] || 0;
+    
+    const total = transportTotal + foodEmissions + energyEmissions;
+    setTotalEmissions(total);
+    setShowResults(true);
+
+    // Show celebration if low footprint
+    if (total < 5 && total > 0) {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#10b981', '#34d399', '#6ee7b7'],
+      });
+      toast.success('Amazing! Your carbon footprint is excellent!', {
+        description: 'You\'re making a real difference for our planet! 🌍',
+      });
+    } else if (total > 0) {
+      toast.success('Calculation complete!', {
+        description: 'Check out your personalized insights below.',
+      });
+    }
+  };
+
+  // Check for achievements
+  const achievements = [
+    {
+      type: 'eco-warrior' as const,
+      unlocked: totalEmissions < 8 && totalEmissions > 0,
+      description: 'Eco Warrior',
+    },
+    {
+      type: 'carbon-saver' as const,
+      unlocked: totalEmissions < 5 && totalEmissions > 0,
+      description: 'Carbon Saver',
+    },
+    {
+      type: 'green-champion' as const,
+      unlocked: footprintData.food === 'vegan',
+      description: 'Green Champion',
+    },
+    {
+      type: 'climate-hero' as const,
+      unlocked: totalEmissions < 3 && totalEmissions > 0,
+      description: 'Climate Hero',
+    },
+  ];
+
+  // Calculate comparison
+  const comparisonPercentage = totalEmissions > 0 
+    ? Math.round(((globalStats.averageFootprint - totalEmissions) / globalStats.averageFootprint) * 100)
+    : 0;
+
+  // Calculate trees equivalent
+  const treesNeeded = Math.ceil(totalEmissions * 0.06); // Rough estimate: 1 tree absorbs ~16.5kg CO2/year
+
+  // Calculate cost savings
+  const costSavings = totalEmissions > 0 
+    ? ((globalStats.averageFootprint - totalEmissions) * 0.5).toFixed(2) // Rough estimate
+    : '0.00';
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0f0a] via-[#0f1810] to-[#0a0f0a]">
+    <div className={`min-h-screen transition-colors duration-300 ${
+      theme === 'dark' 
+        ? 'bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950' 
+        : 'bg-gradient-to-br from-gray-50 via-white to-gray-50'
+    }`}>
+      <AnimatedBackground />
+
       {/* Enhanced Header */}
-      <header className="border-b border-[#1a3d1a] bg-[#0a0f0a]/80 backdrop-blur-lg sticky top-0 z-50">
+      <header className={`border-b sticky top-0 z-50 backdrop-blur-xl transition-colors ${
+        theme === 'dark'
+          ? 'bg-gray-950/80 border-emerald-900/20'
+          : 'bg-white/80 border-emerald-200'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl bg-gradient-to-r from-[#34d399] to-[#10b981] bg-clip-text text-transparent">
-                CarbonCut
-              </h1>
-              <p className="text-sm text-gray-400 mt-1">Track your carbon footprint</p>
+            <div className="flex items-center gap-4">
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+                className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-green-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/50"
+              >
+                <Sparkles className="w-6 h-6 text-white" />
+              </motion.div>
+              <div>
+                <h1 className={`text-xl bg-gradient-to-r from-emerald-500 to-green-500 bg-clip-text text-transparent`}>
+                  CarbonCut Dashboard
+                </h1>
+                <p className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                  Track, Analyze, Reduce
+                </p>
+              </div>
             </div>
             
-            <button
-              onClick={onLogout}
-              className="flex items-center gap-2 px-4 py-2 bg-[#1a3d1a]/50 border border-[#34d399]/20 text-gray-300 hover:text-white hover:border-[#34d399]/50 rounded-lg transition-all"
-            >
-              <LogOut className="w-4 h-4" />
-              Logout
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={toggleTheme}
+                className={`p-2 rounded-lg transition-all ${
+                  theme === 'dark'
+                    ? 'bg-gray-800 hover:bg-gray-700 text-yellow-400'
+                    : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                }`}
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+              </button>
+              <button
+                onClick={onLogout}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all ${
+                  theme === 'dark'
+                    ? 'bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white border border-gray-700'
+                    : 'bg-gray-100 hover:bg-gray-200 text-gray-700 border border-gray-300'
+                }`}
+              >
+                <LogOut className="w-4 h-4" />
+                <span className="hidden sm:inline">Logout</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
-      
+
       <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
+        {/* Global Stats */}
+        <AnimatePresence>
+          {showStats && (
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"
+            >
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                className={`p-4 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-emerald-900/20 to-green-900/20 border-emerald-500/20'
+                    : 'bg-gradient-to-br from-emerald-50 to-green-50 border-emerald-200'
+                }`}
+              >
+                <Users className={`w-8 h-8 mb-2 ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`} />
+                <p className={`text-2xl ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                  <StatsCounter end={globalStats.totalUsers} />
+                </p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Active Users</p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                className={`p-4 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-green-900/20 to-teal-900/20 border-green-500/20'
+                    : 'bg-gradient-to-br from-green-50 to-teal-50 border-green-200'
+                }`}
+              >
+                <TrendingDown className={`w-8 h-8 mb-2 ${theme === 'dark' ? 'text-green-400' : 'text-green-600'}`} />
+                <p className={`text-2xl ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                  <StatsCounter end={globalStats.totalCO2Saved} suffix=" kg" />
+                </p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>CO₂ Saved Globally</p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                className={`p-4 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-teal-900/20 to-cyan-900/20 border-teal-500/20'
+                    : 'bg-gradient-to-br from-teal-50 to-cyan-50 border-teal-200'
+                }`}
+              >
+                <TreePine className={`w-8 h-8 mb-2 ${theme === 'dark' ? 'text-teal-400' : 'text-teal-600'}`} />
+                <p className={`text-2xl ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                  <StatsCounter end={globalStats.treesEquivalent} />
+                </p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Trees Planted Equiv.</p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                className={`p-4 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-yellow-900/20 to-amber-900/20 border-yellow-500/20'
+                    : 'bg-gradient-to-br from-yellow-50 to-amber-50 border-yellow-200'
+                }`}
+              >
+                <Award className={`w-8 h-8 mb-2 ${theme === 'dark' ? 'text-yellow-400' : 'text-yellow-600'}`} />
+                <p className={`text-2xl ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                  <StatsCounter end={globalStats.averageFootprint} decimals={1} suffix=" kg" />
+                </p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Global Average</p>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left Column - Input */}
+          <div className="lg:col-span-1">
             <InputCard 
               footprintData={footprintData}
               setFootprintData={setFootprintData}
             />
             
-            <button
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={handleCalculate}
-              className="w-full mt-6 bg-gradient-to-r from-[#34d399] to-[#10b981] text-white py-4 px-6 rounded-xl hover:shadow-lg hover:shadow-[#34d399]/50 transition-all"
+              className="w-full mt-6 bg-gradient-to-r from-emerald-500 to-green-500 text-white py-4 px-6 rounded-xl hover:shadow-2xl hover:shadow-emerald-500/50 transition-all"
             >
-              Calculate & Get AI Insights
-            </button>
+              <span className="flex items-center justify-center gap-2">
+                <Sparkles className="w-5 h-5" />
+                Calculate & Get AI Insights
+              </span>
+            </motion.button>
+
+            {/* Achievements */}
+            {showResults && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`mt-6 p-4 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-gray-900/50 to-gray-800/50 border-emerald-500/20'
+                    : 'bg-gradient-to-br from-white to-gray-50 border-emerald-200'
+                }`}
+              >
+                <div className="flex items-center gap-2 mb-4">
+                  <Award className={`w-5 h-5 ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`} />
+                  <h3 className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>Achievements</h3>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {achievements.map((achievement) => (
+                    <AchievementBadge key={achievement.type} {...achievement} />
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </div>
-          
-          <div>
+
+          {/* Right Column - Results */}
+          <div className="lg:col-span-2 space-y-6">
             <ResultsCard 
               footprintData={footprintData}
               showResults={showResults}
             />
+
+            {/* Comparison & Impact */}
+            {showResults && totalEmissions > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="grid grid-cols-1 md:grid-cols-3 gap-4"
+              >
+                {/* Comparison */}
+                <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-blue-900/20 to-indigo-900/20 border-blue-500/20'
+                    : 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200'
+                }`}>
+                  <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                    vs. Global Average
+                  </h4>
+                  <p className={`text-3xl mb-1 ${
+                    comparisonPercentage > 0 
+                      ? theme === 'dark' ? 'text-green-400' : 'text-green-600'
+                      : theme === 'dark' ? 'text-red-400' : 'text-red-600'
+                  }`}>
+                    {comparisonPercentage > 0 ? '↓' : '↑'} {Math.abs(comparisonPercentage)}%
+                  </p>
+                  <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
+                    {comparisonPercentage > 0 ? 'Better than average!' : 'Room for improvement'}
+                  </p>
+                </div>
+
+                {/* Trees */}
+                <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-green-900/20 to-emerald-900/20 border-green-500/20'
+                    : 'bg-gradient-to-br from-green-50 to-emerald-50 border-green-200'
+                }`}>
+                  <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                    Trees to Offset
+                  </h4>
+                  <p className={`text-3xl mb-1 ${theme === 'dark' ? 'text-green-400' : 'text-green-600'}`}>
+                    {treesNeeded}
+                  </p>
+                  <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
+                    trees needed monthly
+                  </p>
+                </div>
+
+                {/* Savings */}
+                <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-amber-900/20 to-yellow-900/20 border-amber-500/20'
+                    : 'bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-200'
+                }`}>
+                  <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                    Potential Savings
+                  </h4>
+                  <p className={`text-3xl mb-1 ${theme === 'dark' ? 'text-amber-400' : 'text-amber-600'}`}>
+                    ${costSavings}
+                  </p>
+                  <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
+                    per month vs. average
+                  </p>
+                </div>
+              </motion.div>
+            )}
           </div>
         </div>
       </main>

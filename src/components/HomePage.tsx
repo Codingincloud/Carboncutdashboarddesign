@@ -1,64 +1,125 @@
-import { Leaf, BarChart3, Sparkles, ArrowRight, Check } from 'lucide-react';
+import { Leaf, BarChart3, Sparkles, ArrowRight, Check, Sun, Moon, Zap, Shield, TrendingUp } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useTheme } from '../contexts/ThemeContext';
+import { AnimatedBackground } from './AnimatedBackground';
+import { StatsCounter } from './StatsCounter';
 
 interface HomePageProps {
   onNavigate: (page: 'home' | 'login' | 'register' | 'dashboard') => void;
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
+  const { theme, toggleTheme } = useTheme();
+
   const features = [
     {
       icon: BarChart3,
       title: 'Real-Time Tracking',
-      description: 'Monitor your daily carbon footprint across transport, food, and energy usage.',
+      description: 'Monitor your daily carbon footprint across transport, food, and energy usage with live analytics.',
+      gradient: 'from-blue-500 to-cyan-500',
     },
     {
       icon: Sparkles,
       title: 'AI-Powered Insights',
-      description: 'Get personalized recommendations to reduce your environmental impact.',
+      description: 'Get personalized recommendations powered by machine learning to reduce your environmental impact.',
+      gradient: 'from-emerald-500 to-green-500',
+    },
+    {
+      icon: Zap,
+      title: 'Smart Actions',
+      description: 'Receive actionable steps and track your progress towards carbon neutrality with gamification.',
+      gradient: 'from-yellow-500 to-amber-500',
+    },
+    {
+      icon: Shield,
+      title: 'Impact Verification',
+      description: 'Verify your carbon reduction with data-backed metrics and share your achievements.',
+      gradient: 'from-purple-500 to-pink-500',
+    },
+    {
+      icon: TrendingUp,
+      title: 'Progress Analytics',
+      description: 'Visualize your journey with detailed charts, trends, and comparative analytics.',
+      gradient: 'from-red-500 to-orange-500',
     },
     {
       icon: Leaf,
-      title: 'Sustainable Goals',
-      description: 'Set and achieve carbon reduction targets with actionable steps.',
+      title: 'Community Impact',
+      description: 'Join thousands making a difference and see collective global CO₂ reduction in real-time.',
+      gradient: 'from-teal-500 to-cyan-500',
     },
   ];
 
   const benefits = [
     'Track emissions in real-time',
-    'Get personalized AI recommendations',
-    'Visualize your impact with charts',
+    'AI-powered recommendations',
+    'Beautiful data visualization',
     'Compare with global averages',
-    'Achieve sustainability goals',
-    'Join a community of eco-warriors',
+    'Unlock achievements & badges',
+    'Join eco-warrior community',
+  ];
+
+  const stats = [
+    { label: 'Active Users', value: 24567, suffix: '+' },
+    { label: 'CO₂ Saved', value: 156789, suffix: ' kg' },
+    { label: 'Trees Planted Equiv.', value: 8432, suffix: '+' },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a0f0a] via-[#0f1810] to-[#0a0f0a]">
+    <div className={`min-h-screen transition-colors duration-500 ${
+      theme === 'dark' 
+        ? 'bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950' 
+        : 'bg-gradient-to-br from-gray-50 via-white to-gray-50'
+    }`}>
+      <AnimatedBackground />
+
       {/* Navigation */}
-      <nav className="border-b border-[#1a3d1a] bg-[#0a0f0a]/80 backdrop-blur-lg sticky top-0 z-50">
+      <nav className={`border-b backdrop-blur-xl sticky top-0 z-50 transition-colors ${
+        theme === 'dark'
+          ? 'bg-gray-950/80 border-emerald-900/20'
+          : 'bg-white/80 border-emerald-200'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#34d399] to-[#10b981] rounded-xl flex items-center justify-center">
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+                className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-green-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/50"
+              >
                 <Leaf className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-xl text-white">CarbonCut</span>
+              </motion.div>
+              <span className={`text-xl ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>CarbonCut</span>
             </div>
             
             <div className="flex items-center gap-4">
               <button
+                onClick={toggleTheme}
+                className={`p-2 rounded-lg transition-all ${
+                  theme === 'dark'
+                    ? 'bg-gray-800 hover:bg-gray-700 text-yellow-400'
+                    : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                }`}
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+              </button>
+              <button
                 onClick={() => onNavigate('login')}
-                className="px-4 py-2 text-gray-300 hover:text-white transition-colors"
+                className={`px-4 py-2 transition-colors ${
+                  theme === 'dark' ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'
+                }`}
               >
                 Login
               </button>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => onNavigate('register')}
-                className="px-6 py-2 bg-gradient-to-r from-[#34d399] to-[#10b981] text-white rounded-lg hover:shadow-lg hover:shadow-[#34d399]/50 transition-all"
+                className="px-6 py-2 bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-lg hover:shadow-lg hover:shadow-emerald-500/50 transition-all"
               >
                 Get Started
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>
@@ -66,8 +127,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0gNDAgMCBMIDAgMCAwIDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTNkMWEiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC4yIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-30"></div>
-        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -79,40 +138,77 @@ export function HomePage({ onNavigate }: HomePageProps) {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#1a3d1a]/50 border border-[#34d399]/30 rounded-full mb-6"
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 border ${
+                theme === 'dark'
+                  ? 'bg-emerald-900/20 border-emerald-500/30'
+                  : 'bg-emerald-50 border-emerald-300'
+              }`}
             >
-              <Sparkles className="w-4 h-4 text-[#34d399]" />
-              <span className="text-sm text-[#34d399]">AI-Powered Carbon Footprint Analysis</span>
+              <Sparkles className="w-4 h-4 text-emerald-500" />
+              <span className="text-sm text-emerald-500">AI-Powered Carbon Footprint Analysis</span>
             </motion.div>
             
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl text-white mb-6 leading-tight">
+            <h1 className={`text-4xl sm:text-6xl lg:text-7xl mb-6 leading-tight ${
+              theme === 'dark' ? 'text-white' : 'text-gray-900'
+            }`}>
               Take Control of Your
               <br />
-              <span className="bg-gradient-to-r from-[#34d399] to-[#10b981] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-emerald-500 to-green-500 bg-clip-text text-transparent">
                 Carbon Footprint
               </span>
             </h1>
             
-            <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+            <p className={`text-xl mb-10 max-w-2xl mx-auto ${
+              theme === 'dark' ? 'text-gray-400' : 'text-gray-600'
+            }`}>
               Track, analyze, and reduce your environmental impact with AI-powered insights. 
               Join thousands making a difference, one day at a time.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => onNavigate('register')}
-                className="group px-8 py-4 bg-gradient-to-r from-[#34d399] to-[#10b981] text-white rounded-xl hover:shadow-2xl hover:shadow-[#34d399]/50 transition-all flex items-center gap-2"
+                className="group px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-xl hover:shadow-2xl hover:shadow-emerald-500/50 transition-all flex items-center gap-2"
               >
                 Start Your Journey
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => onNavigate('login')}
-                className="px-8 py-4 bg-[#1a3d1a]/50 border border-[#34d399]/30 text-white rounded-xl hover:bg-[#1a3d1a] transition-all"
+                className={`px-8 py-4 rounded-xl border transition-all ${
+                  theme === 'dark'
+                    ? 'bg-gray-800/50 border-emerald-500/30 text-white hover:bg-gray-800'
+                    : 'bg-white border-emerald-300 text-gray-900 hover:bg-gray-50'
+                }`}
               >
                 View Demo
-              </button>
+              </motion.button>
             </div>
+
+            {/* Live Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="mt-16 grid grid-cols-3 gap-8 max-w-3xl mx-auto"
+            >
+              {stats.map((stat, index) => (
+                <div key={index}>
+                  <p className={`text-3xl sm:text-4xl mb-2 ${
+                    theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'
+                  }`}>
+                    <StatsCounter end={stat.value} suffix={stat.suffix} />
+                  </p>
+                  <p className={`text-sm ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -126,15 +222,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl text-white mb-4">
+            <h2 className={`text-3xl sm:text-4xl mb-4 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
               Powerful Features for a Greener Future
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className={theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}>
               Everything you need to understand and reduce your carbon footprint
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, index) => (
               <motion.div
                 key={index}
@@ -142,13 +238,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group relative bg-gradient-to-br from-[#1a3d1a]/50 to-[#0f1810] border border-[#34d399]/20 rounded-2xl p-8 hover:border-[#34d399]/50 transition-all hover:shadow-xl hover:shadow-[#34d399]/10"
+                whileHover={{ y: -5 }}
+                className={`group relative rounded-2xl p-6 border backdrop-blur-xl transition-all ${
+                  theme === 'dark'
+                    ? 'bg-gradient-to-br from-gray-900/50 to-gray-800/50 border-emerald-500/20 hover:border-emerald-500/50'
+                    : 'bg-white border-gray-200 hover:border-emerald-300 hover:shadow-xl'
+                }`}
               >
-                <div className="w-14 h-14 bg-gradient-to-br from-[#34d399] to-[#10b981] rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <div className={`w-14 h-14 bg-gradient-to-br ${feature.gradient} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
                   <feature.icon className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="text-xl text-white mb-3">{feature.title}</h3>
-                <p className="text-gray-400">{feature.description}</p>
+                <h3 className={`text-xl mb-3 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+                  {feature.title}
+                </h3>
+                <p className={theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}>
+                  {feature.description}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -156,7 +261,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-[#0a0f0a]/50">
+      <section className={`py-20 ${theme === 'dark' ? 'bg-gray-950/50' : 'bg-gray-50/50'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -164,10 +269,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl sm:text-4xl text-white mb-6">
+              <h2 className={`text-3xl sm:text-4xl mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                 Why Choose CarbonCut?
               </h2>
-              <p className="text-gray-400 mb-8">
+              <p className={`mb-8 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                 Join the movement towards sustainable living with our comprehensive carbon tracking platform.
               </p>
               
@@ -181,10 +286,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     transition={{ delay: index * 0.1 }}
                     className="flex items-center gap-3"
                   >
-                    <div className="w-6 h-6 bg-[#34d399]/20 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Check className="w-4 h-4 text-[#34d399]" />
+                    <div className="w-6 h-6 bg-emerald-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Check className="w-4 h-4 text-emerald-500" />
                     </div>
-                    <span className="text-gray-300">{benefit}</span>
+                    <span className={theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}>
+                      {benefit}
+                    </span>
                   </motion.div>
                 ))}
               </div>
@@ -196,17 +303,31 @@ export function HomePage({ onNavigate }: HomePageProps) {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="aspect-square bg-gradient-to-br from-[#1a3d1a] to-[#0f1810] rounded-3xl border border-[#34d399]/30 p-8 flex items-center justify-center">
+              <div className={`aspect-square rounded-3xl border p-8 flex items-center justify-center ${
+                theme === 'dark'
+                  ? 'bg-gradient-to-br from-gray-900 to-gray-800 border-emerald-500/30'
+                  : 'bg-gradient-to-br from-white to-gray-50 border-emerald-200'
+              }`}>
                 <div className="text-center">
-                  <div className="text-6xl sm:text-8xl bg-gradient-to-r from-[#34d399] to-[#10b981] bg-clip-text text-transparent mb-4">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2, type: 'spring' }}
+                    className="text-6xl sm:text-8xl bg-gradient-to-r from-emerald-500 to-green-500 bg-clip-text text-transparent mb-4"
+                  >
                     42%
-                  </div>
-                  <p className="text-xl text-gray-300">Average Reduction</p>
-                  <p className="text-gray-500">in carbon emissions</p>
+                  </motion.div>
+                  <p className={`text-xl mb-1 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+                    Average Reduction
+                  </p>
+                  <p className={theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}>
+                    in carbon emissions
+                  </p>
                 </div>
               </div>
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-[#34d399] rounded-full blur-3xl opacity-30"></div>
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[#10b981] rounded-full blur-3xl opacity-30"></div>
+              <div className="absolute -top-4 -right-4 w-24 h-24 bg-emerald-500 rounded-full blur-3xl opacity-30"></div>
+              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-green-500 rounded-full blur-3xl opacity-30"></div>
             </motion.div>
           </div>
         </div>
@@ -219,39 +340,47 @@ export function HomePage({ onNavigate }: HomePageProps) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-gradient-to-br from-[#1a3d1a] to-[#0f1810] border border-[#34d399]/30 rounded-3xl p-12 text-center relative overflow-hidden"
+            className={`rounded-3xl p-12 text-center relative overflow-hidden border ${
+              theme === 'dark'
+                ? 'bg-gradient-to-br from-gray-900 to-gray-800 border-emerald-500/30'
+                : 'bg-gradient-to-br from-emerald-50 to-green-50 border-emerald-200'
+            }`}
           >
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjEiIGN5PSIxIiByPSIxIiBmaWxsPSIjMzRkMzk5IiBvcGFjaXR5PSIwLjIiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZG90cykiLz48L3N2Zz4=')] opacity-30"></div>
-            
-            <div className="relative">
-              <h2 className="text-3xl sm:text-4xl text-white mb-4">
+            <div className="relative z-10">
+              <h2 className={`text-3xl sm:text-4xl mb-4 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
                 Ready to Make a Difference?
               </h2>
-              <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
+              <p className={`mb-8 max-w-2xl mx-auto ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                 Start your journey towards a sustainable lifestyle today. Track, analyze, and reduce your carbon footprint.
               </p>
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => onNavigate('register')}
-                className="px-8 py-4 bg-gradient-to-r from-[#34d399] to-[#10b981] text-white rounded-xl hover:shadow-2xl hover:shadow-[#34d399]/50 transition-all"
+                className="px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-xl hover:shadow-2xl hover:shadow-emerald-500/50 transition-all"
               >
                 Create Free Account
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#1a3d1a] bg-[#0a0f0a]/80">
+      <footer className={`border-t ${
+        theme === 'dark'
+          ? 'bg-gray-950/80 border-emerald-900/20'
+          : 'bg-white border-emerald-200'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-[#34d399] to-[#10b981] rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-green-500 rounded-lg flex items-center justify-center">
                 <Leaf className="w-5 h-5 text-white" />
               </div>
-              <span className="text-white">CarbonCut</span>
+              <span className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>CarbonCut</span>
             </div>
-            <p className="text-gray-500 text-sm">
+            <p className={`text-sm ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
               © 2025 CarbonCut. Making the world greener, one step at a time.
             </p>
           </div>

@@ -1,6 +1,7 @@
 import { FootprintData } from '../App';
 import { Leaf, AlertCircle, TrendingUp, Sparkles } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface ResultsCardProps {
   footprintData: FootprintData;
@@ -8,13 +9,19 @@ interface ResultsCardProps {
 }
 
 export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
+  const { theme } = useTheme();
+  
   if (!showResults) {
     return (
-      <div className="bg-gradient-to-br from-[#1a3d1a]/30 to-[#0f1810]/30 backdrop-blur-xl border border-[#34d399]/20 rounded-2xl p-6 shadow-xl h-full flex items-center justify-center">
-        <div className="text-center text-gray-500">
-          <Leaf className="w-12 h-12 mx-auto mb-3 opacity-50 text-[#34d399]" />
-          <h2 className="text-gray-400 mb-2">My Daily Footprint &amp; Analysis</h2>
-          <p className="text-sm">Enter your activities and click calculate to see your carbon footprint</p>
+      <div className={`backdrop-blur-xl rounded-2xl p-6 shadow-xl h-full flex items-center justify-center border transition-colors ${
+        theme === 'dark'
+          ? 'bg-gradient-to-br from-gray-900/80 to-gray-800/80 border-emerald-500/20'
+          : 'bg-white border-emerald-200'
+      }`}>
+        <div className="text-center">
+          <Leaf className={`w-12 h-12 mx-auto mb-3 opacity-50 ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`} />
+          <h2 className={`mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>My Daily Footprint &amp; Analysis</h2>
+          <p className={`text-sm ${theme === 'dark' ? 'text-gray-500' : 'text-gray-500'}`}>Enter your activities and click calculate to see your carbon footprint</p>
         </div>
       </div>
     );
@@ -102,15 +109,23 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
   ];
 
   return (
-    <div className="bg-gradient-to-br from-[#1a3d1a]/30 to-[#0f1810]/30 backdrop-blur-xl border border-[#34d399]/20 rounded-2xl p-6 shadow-xl">
-      <h2 className="text-white mb-6">My Daily Footprint &amp; Analysis</h2>
+    <div className={`backdrop-blur-xl rounded-2xl p-6 shadow-xl border transition-colors ${
+      theme === 'dark'
+        ? 'bg-gradient-to-br from-gray-900/80 to-gray-800/80 border-emerald-500/20'
+        : 'bg-white border-emerald-200'
+    }`}>
+      <h2 className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>My Daily Footprint &amp; Analysis</h2>
       
       {/* Total Emissions with Impact Rating */}
-      <div className="bg-[#0a0f0a]/50 border border-[#34d399]/20 rounded-xl p-6 mb-6">
+      <div className={`border rounded-xl p-6 mb-6 ${
+        theme === 'dark'
+          ? 'bg-gray-950/50 border-emerald-500/20'
+          : 'bg-gray-50 border-gray-300'
+      }`}>
         <div className="text-center">
-          <p className="text-sm text-gray-400 mb-2">Total Daily Emissions</p>
-          <p className="text-4xl text-white mb-1">{totalEmissions.toFixed(2)} kg</p>
-          <p className="text-xs text-gray-500 mb-4">CO₂ equivalent</p>
+          <p className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Total Daily Emissions</p>
+          <p className={`text-4xl mb-1 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>{totalEmissions.toFixed(2)} kg</p>
+          <p className={`text-xs mb-4 ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>CO₂ equivalent</p>
           
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: impactRating.color + '20' }}>
             <div className={`w-2 h-2 rounded-full ${impactRating.bgColor}`}></div>
@@ -121,29 +136,43 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       
       {/* Bar Chart Breakdown */}
       <div className="mb-6">
-        <h3 className="text-gray-300 text-sm mb-4">Emissions Breakdown</h3>
-        <div className="bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl p-4">
+        <h3 className={`text-sm mb-4 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>Emissions Breakdown</h3>
+        <div className={`border rounded-xl p-4 ${
+          theme === 'dark'
+            ? 'bg-gray-950/50 border-emerald-500/10'
+            : 'bg-gray-50 border-gray-300'
+        }`}>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#34d399" strokeOpacity={0.1} />
+              <CartesianGrid 
+                strokeDasharray="3 3" 
+                stroke={theme === 'dark' ? '#34d399' : '#d1d5db'} 
+                strokeOpacity={theme === 'dark' ? 0.1 : 0.3} 
+              />
               <XAxis 
                 dataKey="name" 
-                tick={{ fill: '#9ca3af', fontSize: 12 }}
-                stroke="#34d399"
-                strokeOpacity={0.2}
+                tick={{ fill: theme === 'dark' ? '#9ca3af' : '#6b7280', fontSize: 12 }}
+                stroke={theme === 'dark' ? '#34d399' : '#d1d5db'}
+                strokeOpacity={theme === 'dark' ? 0.2 : 0.5}
               />
               <YAxis 
-                tick={{ fill: '#9ca3af', fontSize: 12 }}
-                stroke="#34d399"
-                strokeOpacity={0.2}
-                label={{ value: 'kg CO₂e', angle: -90, position: 'insideLeft', fill: '#9ca3af', fontSize: 12 }}
+                tick={{ fill: theme === 'dark' ? '#9ca3af' : '#6b7280', fontSize: 12 }}
+                stroke={theme === 'dark' ? '#34d399' : '#d1d5db'}
+                strokeOpacity={theme === 'dark' ? 0.2 : 0.5}
+                label={{ 
+                  value: 'kg CO₂e', 
+                  angle: -90, 
+                  position: 'insideLeft', 
+                  fill: theme === 'dark' ? '#9ca3af' : '#6b7280', 
+                  fontSize: 12 
+                }}
               />
               <Tooltip 
                 contentStyle={{ 
-                  backgroundColor: '#0a0f0a', 
-                  border: '1px solid #34d399',
+                  backgroundColor: theme === 'dark' ? '#0a0f0a' : '#ffffff', 
+                  border: theme === 'dark' ? '1px solid #34d399' : '1px solid #d1d5db',
                   borderRadius: '8px',
-                  color: '#e5e7eb'
+                  color: theme === 'dark' ? '#e5e7eb' : '#111827'
                 }}
                 formatter={(value) => [`${value} kg`, 'Emissions']}
               />
@@ -159,35 +188,51 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       
       {/* Detailed Breakdown */}
       <div className="space-y-3 mb-6">
-        <h3 className="text-gray-300 text-sm mb-3">Detailed Breakdown</h3>
+        <h3 className={`text-sm mb-3 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>Detailed Breakdown</h3>
         
-        <div className="flex justify-between items-center p-3 bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl">
-          <span className="text-gray-400 text-sm">Transport</span>
-          <span className="text-gray-200">{transportTotal.toFixed(2)} kg</span>
+        <div className={`flex justify-between items-center p-3 border rounded-xl ${
+          theme === 'dark'
+            ? 'bg-gray-950/50 border-emerald-500/10'
+            : 'bg-gray-50 border-gray-300'
+        }`}>
+          <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Transport</span>
+          <span className={theme === 'dark' ? 'text-gray-200' : 'text-gray-900'}>{transportTotal.toFixed(2)} kg</span>
         </div>
         
-        <div className="flex justify-between items-center p-3 bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl">
-          <span className="text-gray-400 text-sm">Food</span>
-          <span className="text-gray-200">{foodEmissions.toFixed(2)} kg</span>
+        <div className={`flex justify-between items-center p-3 border rounded-xl ${
+          theme === 'dark'
+            ? 'bg-gray-950/50 border-emerald-500/10'
+            : 'bg-gray-50 border-gray-300'
+        }`}>
+          <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Food</span>
+          <span className={theme === 'dark' ? 'text-gray-200' : 'text-gray-900'}>{foodEmissions.toFixed(2)} kg</span>
         </div>
         
-        <div className="flex justify-between items-center p-3 bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl">
-          <span className="text-gray-400 text-sm">Home Energy</span>
-          <span className="text-gray-200">{energyEmissions.toFixed(2)} kg</span>
+        <div className={`flex justify-between items-center p-3 border rounded-xl ${
+          theme === 'dark'
+            ? 'bg-gray-950/50 border-emerald-500/10'
+            : 'bg-gray-50 border-gray-300'
+        }`}>
+          <span className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Home Energy</span>
+          <span className={theme === 'dark' ? 'text-gray-200' : 'text-gray-900'}>{energyEmissions.toFixed(2)} kg</span>
         </div>
       </div>
       
       {/* Personalized AI Insights */}
       <div>
         <div className="flex items-center gap-2 mb-4">
-          <Sparkles className="w-5 h-5 text-[#34d399]" />
-          <h3 className="text-gray-300 text-sm">Personalized AI Insights</h3>
+          <Sparkles className="w-5 h-5 text-emerald-500" />
+          <h3 className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>Personalized AI Insights</h3>
         </div>
-        <div className="bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl p-4">
+        <div className={`border rounded-xl p-4 ${
+          theme === 'dark'
+            ? 'bg-gray-950/50 border-emerald-500/10'
+            : 'bg-gray-50 border-gray-300'
+        }`}>
           <ul className="space-y-3">
             {aiInsights.map((insight, index) => (
-              <li key={index} className="flex gap-3 text-sm text-gray-300">
-                <span className="text-[#34d399] flex-shrink-0">•</span>
+              <li key={index} className={`flex gap-3 text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+                <span className="text-emerald-500 flex-shrink-0">•</span>
                 <span>{insight}</span>
               </li>
             ))}

@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import { Leaf, Mail, Lock, User, ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { Leaf, Mail, Lock, User, ArrowLeft, Eye, EyeOff, Sun, Moon } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useTheme } from '../contexts/ThemeContext';
+import { AnimatedBackground } from './AnimatedBackground';
+import { toast } from 'sonner';
 
 interface RegisterPageProps {
   onNavigate: (page: 'home' | 'login' | 'register' | 'dashboard') => void;
@@ -8,6 +11,7 @@ interface RegisterPageProps {
 }
 
 export function RegisterPage({ onNavigate, onRegister }: RegisterPageProps) {
+  const { theme, toggleTheme } = useTheme();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,11 +25,11 @@ export function RegisterPage({ onNavigate, onRegister }: RegisterPageProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
-      alert('Passwords do not match!');
+      toast.error('Passwords do not match!');
       return;
     }
     if (!agreeToTerms) {
-      alert('Please agree to the terms and conditions');
+      toast.error('Please agree to the terms and conditions');
       return;
     }
     onRegister();
