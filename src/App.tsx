@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Header } from './components/Header';
-import { InputCard } from './components/InputCard';
-import { ResultsCard } from './components/ResultsCard';
+import { HomePage } from './components/HomePage';
+import { LoginPage } from './components/LoginPage';
+import { RegisterPage } from './components/RegisterPage';
+import { Dashboard } from './components/Dashboard';
 
 export interface FootprintData {
   transport: {
@@ -12,50 +13,36 @@ export interface FootprintData {
   homeEnergy: 'low' | 'medium' | 'high' | '';
 }
 
+type PageView = 'home' | 'login' | 'register' | 'dashboard';
+
 export default function App() {
-  const [footprintData, setFootprintData] = useState<FootprintData>({
-    transport: {
-      carKm: 0,
-      publicTransportKm: 0,
-    },
-    food: '',
-    homeEnergy: '',
-  });
+  const [currentPage, setCurrentPage] = useState<PageView>('home');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  const [showResults, setShowResults] = useState(false);
-
-  const handleCalculate = () => {
-    setShowResults(true);
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+    setCurrentPage('dashboard');
   };
 
-  return (
-    <div className="min-h-screen bg-[#1a1a1a]">
-      <Header />
-      
-      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
-            <InputCard 
-              footprintData={footprintData}
-              setFootprintData={setFootprintData}
-            />
-            
-            <button
-              onClick={handleCalculate}
-              className="w-full mt-6 bg-[#2d7a3e] hover:bg-[#246632] text-white py-4 px-6 rounded-lg transition-colors duration-200"
-            >
-              Calculate & Get AI Insights
-            </button>
-          </div>
-          
-          <div>
-            <ResultsCard 
-              footprintData={footprintData}
-              showResults={showResults}
-            />
-          </div>
-        </div>
-      </main>
-    </div>
-  );
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setCurrentPage('home');
+  };
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <HomePage onNavigate={setCurrentPage} />;
+      case 'login':
+        return <LoginPage onNavigate={setCurrentPage} onLogin={handleLogin} />;
+      case 'register':
+        return <RegisterPage onNavigate={setCurrentPage} onRegister={handleLogin} />;
+      case 'dashboard':
+        return <Dashboard onLogout={handleLogout} />;
+      default:
+        return <HomePage onNavigate={setCurrentPage} />;
+    }
+  };
+
+  return <div className="min-h-screen">{renderPage()}</div>;
 }

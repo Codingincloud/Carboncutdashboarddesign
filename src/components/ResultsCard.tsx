@@ -10,9 +10,9 @@ interface ResultsCardProps {
 export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
   if (!showResults) {
     return (
-      <div className="bg-[#2a2a2a] rounded-lg p-6 border border-[#3a3a3a] h-full flex items-center justify-center">
+      <div className="bg-gradient-to-br from-[#1a3d1a]/30 to-[#0f1810]/30 backdrop-blur-xl border border-[#34d399]/20 rounded-2xl p-6 shadow-xl h-full flex items-center justify-center">
         <div className="text-center text-gray-500">
-          <Leaf className="w-12 h-12 mx-auto mb-3 opacity-50" />
+          <Leaf className="w-12 h-12 mx-auto mb-3 opacity-50 text-[#34d399]" />
           <h2 className="text-gray-400 mb-2">My Daily Footprint &amp; Analysis</h2>
           <p className="text-sm">Enter your activities and click calculate to see your carbon footprint</p>
         </div>
@@ -102,14 +102,14 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
   ];
 
   return (
-    <div className="bg-[#2a2a2a] rounded-lg p-6 border border-[#3a3a3a]">
-      <h2 className="text-gray-100 mb-6">My Daily Footprint &amp; Analysis</h2>
+    <div className="bg-gradient-to-br from-[#1a3d1a]/30 to-[#0f1810]/30 backdrop-blur-xl border border-[#34d399]/20 rounded-2xl p-6 shadow-xl">
+      <h2 className="text-white mb-6">My Daily Footprint &amp; Analysis</h2>
       
       {/* Total Emissions with Impact Rating */}
-      <div className="bg-[#1a1a1a] border border-[#3a3a3a] rounded-lg p-6 mb-6">
+      <div className="bg-[#0a0f0a]/50 border border-[#34d399]/20 rounded-xl p-6 mb-6">
         <div className="text-center">
           <p className="text-sm text-gray-400 mb-2">Total Daily Emissions</p>
-          <p className="text-gray-100">{totalEmissions.toFixed(2)} kg</p>
+          <p className="text-4xl text-white mb-1">{totalEmissions.toFixed(2)} kg</p>
           <p className="text-xs text-gray-500 mb-4">CO₂ equivalent</p>
           
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: impactRating.color + '20' }}>
@@ -122,24 +122,26 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       {/* Bar Chart Breakdown */}
       <div className="mb-6">
         <h3 className="text-gray-300 text-sm mb-4">Emissions Breakdown</h3>
-        <div className="bg-[#1a1a1a] rounded-lg p-4">
+        <div className="bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl p-4">
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#3a3a3a" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#34d399" strokeOpacity={0.1} />
               <XAxis 
                 dataKey="name" 
                 tick={{ fill: '#9ca3af', fontSize: 12 }}
-                stroke="#3a3a3a"
+                stroke="#34d399"
+                strokeOpacity={0.2}
               />
               <YAxis 
                 tick={{ fill: '#9ca3af', fontSize: 12 }}
-                stroke="#3a3a3a"
+                stroke="#34d399"
+                strokeOpacity={0.2}
                 label={{ value: 'kg CO₂e', angle: -90, position: 'insideLeft', fill: '#9ca3af', fontSize: 12 }}
               />
               <Tooltip 
                 contentStyle={{ 
-                  backgroundColor: '#1a1a1a', 
-                  border: '1px solid #3a3a3a',
+                  backgroundColor: '#0a0f0a', 
+                  border: '1px solid #34d399',
                   borderRadius: '8px',
                   color: '#e5e7eb'
                 }}
@@ -159,17 +161,17 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       <div className="space-y-3 mb-6">
         <h3 className="text-gray-300 text-sm mb-3">Detailed Breakdown</h3>
         
-        <div className="flex justify-between items-center p-3 bg-[#1a1a1a] rounded-lg">
+        <div className="flex justify-between items-center p-3 bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl">
           <span className="text-gray-400 text-sm">Transport</span>
           <span className="text-gray-200">{transportTotal.toFixed(2)} kg</span>
         </div>
         
-        <div className="flex justify-between items-center p-3 bg-[#1a1a1a] rounded-lg">
+        <div className="flex justify-between items-center p-3 bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl">
           <span className="text-gray-400 text-sm">Food</span>
           <span className="text-gray-200">{foodEmissions.toFixed(2)} kg</span>
         </div>
         
-        <div className="flex justify-between items-center p-3 bg-[#1a1a1a] rounded-lg">
+        <div className="flex justify-between items-center p-3 bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl">
           <span className="text-gray-400 text-sm">Home Energy</span>
           <span className="text-gray-200">{energyEmissions.toFixed(2)} kg</span>
         </div>
@@ -178,14 +180,14 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       {/* Personalized AI Insights */}
       <div>
         <div className="flex items-center gap-2 mb-4">
-          <Sparkles className="w-5 h-5 text-[#2d7a3e]" />
+          <Sparkles className="w-5 h-5 text-[#34d399]" />
           <h3 className="text-gray-300 text-sm">Personalized AI Insights</h3>
         </div>
-        <div className="bg-[#1a1a1a] rounded-lg p-4 border border-[#3a3a3a]">
+        <div className="bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl p-4">
           <ul className="space-y-3">
             {aiInsights.map((insight, index) => (
               <li key={index} className="flex gap-3 text-sm text-gray-300">
-                <span className="text-[#2d7a3e] flex-shrink-0">•</span>
+                <span className="text-[#34d399] flex-shrink-0">•</span>
                 <span>{insight}</span>
               </li>
             ))}

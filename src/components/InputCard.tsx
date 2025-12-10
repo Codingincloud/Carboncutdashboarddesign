@@ -32,13 +32,13 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
   };
 
   return (
-    <div className="bg-[#2a2a2a] rounded-lg p-6 border border-[#3a3a3a]">
-      <h2 className="text-gray-100 mb-6">Activity Tracker</h2>
+    <div className="bg-gradient-to-br from-[#1a3d1a]/30 to-[#0f1810]/30 backdrop-blur-xl border border-[#34d399]/20 rounded-2xl p-6 shadow-xl">
+      <h2 className="text-white mb-6">Activity Tracker</h2>
       
       {/* Transport Section */}
-      <div className="mb-6 pb-6 border-b border-[#3a3a3a]">
+      <div className="mb-6 pb-6 border-b border-[#34d399]/10">
         <div className="flex items-center gap-2 mb-4">
-          <Car className="w-5 h-5 text-[#2d7a3e]" />
+          <Car className="w-5 h-5 text-[#34d399]" />
           <h3 className="text-gray-200">Transport</h3>
         </div>
         
@@ -53,7 +53,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
               min="0"
               value={footprintData.transport.carKm}
               onChange={(e) => updateTransport('carKm', parseFloat(e.target.value) || 0)}
-              className="w-full bg-[#1a1a1a] border border-[#3a3a3a] rounded-lg px-4 py-2 text-gray-200 focus:outline-none focus:border-[#2d7a3e]"
+              className="w-full bg-[#0a0f0a]/50 border border-[#34d399]/20 rounded-xl px-4 py-3 text-gray-200 focus:outline-none focus:border-[#34d399] focus:ring-2 focus:ring-[#34d399]/20 transition-all"
               placeholder="0"
             />
           </div>
@@ -68,7 +68,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
               min="0"
               value={footprintData.transport.publicTransportKm}
               onChange={(e) => updateTransport('publicTransportKm', parseFloat(e.target.value) || 0)}
-              className="w-full bg-[#1a1a1a] border border-[#3a3a3a] rounded-lg px-4 py-2 text-gray-200 focus:outline-none focus:border-[#2d7a3e]"
+              className="w-full bg-[#0a0f0a]/50 border border-[#34d399]/20 rounded-xl px-4 py-3 text-gray-200 focus:outline-none focus:border-[#34d399] focus:ring-2 focus:ring-[#34d399]/20 transition-all"
               placeholder="0"
             />
           </div>
@@ -76,9 +76,9 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
       </div>
       
       {/* Food Section */}
-      <div className="mb-6 pb-6 border-b border-[#3a3a3a]">
+      <div className="mb-6 pb-6 border-b border-[#34d399]/10">
         <div className="flex items-center gap-2 mb-4">
-          <Utensils className="w-5 h-5 text-[#2d7a3e]" />
+          <Utensils className="w-5 h-5 text-[#34d399]" />
           <h3 className="text-gray-200">Food</h3>
         </div>
         
@@ -86,7 +86,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
           {(['meat-heavy', 'vegetarian', 'vegan'] as const).map((option) => (
             <label
               key={option}
-              className="flex items-center gap-3 p-3 bg-[#1a1a1a] rounded-lg cursor-pointer hover:bg-[#252525] transition-colors"
+              className="flex items-center gap-3 p-3 bg-[#0a0f0a]/50 border border-[#34d399]/10 rounded-xl cursor-pointer hover:border-[#34d399]/30 hover:bg-[#0a0f0a] transition-all"
             >
               <input
                 type="radio"
@@ -94,7 +94,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
                 value={option}
                 checked={footprintData.food === option}
                 onChange={() => updateFood(option)}
-                className="w-4 h-4 text-[#2d7a3e] focus:ring-[#2d7a3e]"
+                className="w-4 h-4 text-[#34d399] focus:ring-[#34d399]"
               />
               <span className="text-gray-300 capitalize">
                 {option === 'meat-heavy' ? 'Meat-heavy' : option.charAt(0).toUpperCase() + option.slice(1)}
@@ -107,7 +107,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
       {/* Home Energy Section */}
       <div>
         <div className="flex items-center gap-2 mb-4">
-          <Home className="w-5 h-5 text-[#2d7a3e]" />
+          <Home className="w-5 h-5 text-[#34d399]" />
           <h3 className="text-gray-200">Home Energy</h3>
         </div>
         
@@ -116,10 +116,10 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
             <button
               key={level}
               onClick={() => updateHomeEnergy(level)}
-              className={`py-3 px-4 rounded-lg capitalize transition-colors ${
+              className={`py-3 px-4 rounded-xl capitalize transition-all ${
                 footprintData.homeEnergy === level
-                  ? 'bg-[#2d7a3e] text-white'
-                  : 'bg-[#1a1a1a] text-gray-400 hover:bg-[#252525]'
+                  ? 'bg-gradient-to-r from-[#34d399] to-[#10b981] text-white shadow-lg shadow-[#34d399]/30'
+                  : 'bg-[#0a0f0a]/50 border border-[#34d399]/10 text-gray-400 hover:border-[#34d399]/30 hover:bg-[#0a0f0a]'
               }`}
             >
               {level}
