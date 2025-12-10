@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { InputCard } from './InputCard';
 import { ResultsCard } from './ResultsCard';
 import { FootprintData } from '../App';
-import { LogOut, Sun, Moon, TrendingDown, Users, Award, TreePine, Sparkles, LayoutDashboard, History, Lightbulb, ShoppingCart, Zap } from 'lucide-react';
+import { LogOut, Sun, Moon, TrendingDown, Users, Award, TreePine, Sparkles, LayoutDashboard, History, Lightbulb, ShoppingCart, Zap, Flame, Trophy } from 'lucide-react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { calculateTotalEmissions, validateFootprintData } from '../utils/calculations';
 import { useTheme } from '../contexts/ThemeContext';
@@ -13,6 +13,9 @@ import { HistoryChart } from './HistoryChart';
 import { GoalTracker } from './GoalTracker';
 import { SmartSuggestions } from './SmartSuggestions';
 import { CarbonOffsetMarketplace } from './CarbonOffsetMarketplace';
+import { StreakTracker } from './StreakTracker';
+import { EnhancedAchievements } from './EnhancedAchievements';
+import { Challenges } from './Challenges';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
@@ -38,6 +41,8 @@ export function Dashboard({ onLogout }: DashboardProps) {
   const [emissionHistory, setEmissionHistory] = useLocalStorage<Array<{date: string, emissions: number}>>('carboncut-history', []);
   const [showStats, setShowStats] = useState(true);
   const [isCalculating, setIsCalculating] = useState(false);
+  const [totalCalculations, setTotalCalculations] = useLocalStorage('carboncut-total-calcs', 0);
+  const [streakData, setStreakData] = useLocalStorage<{currentStreak: number}>('carboncut-streak', {currentStreak: 0});
 
   // Global stats (simulated)
   const globalStats = {
@@ -65,6 +70,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
       const total = calculateTotalEmissions(footprintData);
       setTotalEmissions(total);
       setShowResults(true);
+      setTotalCalculations(totalCalculations + 1);
 
       // Save to history
       const today = new Date().toISOString().split('T')[0];
@@ -305,6 +311,10 @@ export function Dashboard({ onLogout }: DashboardProps) {
               <Lightbulb className="w-4 h-4" />
               <span>Tips</span>
             </TabsTrigger>
+            <TabsTrigger value="gamify" className="gap-2 px-4 py-2">
+              <Trophy className="w-4 h-4" />
+              <span>Gamify</span>
+            </TabsTrigger>
             <TabsTrigger value="offset" className="gap-2 px-4 py-2">
               <ShoppingCart className="w-4 h-4" />
               <span>Offset</span>
@@ -471,6 +481,22 @@ export function Dashboard({ onLogout }: DashboardProps) {
           {/* Tips Tab */}
           <TabsContent value="tips">
             <SmartSuggestions footprintData={footprintData} totalEmissions={totalEmissions} />
+          </TabsContent>
+
+          {/* Gamify Tab */}
+          <TabsContent value="gamify">
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <StreakTracker currentEmissions={totalEmissions} />
+                <EnhancedAchievements 
+                  totalEmissions={totalEmissions}
+                  footprintData={footprintData}
+                  streakDays={streakData.currentStreak}
+                  totalCalculations={totalCalculations}
+                />
+              </div>
+              <Challenges totalEmissions={totalEmissions} footprintData={footprintData} />
+            </div>
           </TabsContent>
 
           {/* Offset Tab */}

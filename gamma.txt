@@ -1,0 +1,174 @@
+# CARBONCUT DASHBOARD - GAMMA PRESENTATION PROMPT
+
+## SLIDE 1: TITLE SLIDE
+Create a bold, modern title slide with:
+- Main Title: "CarbonCut"
+- Subtitle: "Your Personal Carbon Footprint Companion"
+- Tagline: "Track. Reduce. Offset. Repeat."
+- Background: Gradient from emerald green to forest green with subtle leaf pattern
+- Icon: Modern leaf/earth icon in white
+- Footer: "Making Carbon Neutrality Accessible for Everyone"
+
+## SLIDE 2: THE PROBLEM
+Create an impactful problem statement slide with:
+- Heading: "The Climate Challenge"
+- 3 key statistics in large bold numbers:
+  * "73%" - Don't know their carbon footprint
+  * "$10.3B" - Carbon management market size
+  * "2.5B" - Potential users worldwide
+- Visual: Icons showing confusion, climate change, opportunity
+- Color scheme: Red/orange for urgency transitioning to green for solution
+
+## SLIDE 3: OUR SOLUTION
+Create a clean solution overview with:
+- Heading: "Meet CarbonCut"
+- Tagline: "Like a fitness tracker, but for your carbon emissions"
+- 4 key features in quadrants:
+  * 🧮 "Simple Calculator" - Only 4 questions
+  * 📊 "Track Progress" - 12-month history
+  * 💡 "Smart Tips" - Personalized recommendations
+  * 🛒 "Take Action" - Offset marketplace
+- Visual: App mockup or dashboard screenshot in center
+- Color: Emerald/green gradient background
+
+## SLIDE 4: HOW IT WORKS
+Create a step-by-step user journey:
+- Heading: "4 Simple Steps to Carbon Awareness"
+- Step 1: "Enter Your Data" - Transport, food, energy (30 seconds)
+- Step 2: "Get Instant Results" - See your monthly CO2 emissions
+- Step 3: "Receive Smart Tips" - Personalized reduction strategies
+- Step 4: "Track & Offset" - Monitor progress, support green projects
+- Visual: Linear flow diagram with icons for each step
+- Use numbered circles and arrows showing progression
+
+## SLIDE 5: KEY FEATURES DEEP DIVE
+Create a feature showcase split layout:
+- Heading: "Why CarbonCut Stands Out"
+- Left column (What Others Do):
+  * ❌ Complex 50+ question forms
+  * ❌ Boring spreadsheet interfaces
+  * ❌ No action steps
+  * ❌ No progress tracking
+- Right column (What We Do):
+  * ✅ Only 4 simple questions
+  * ✅ Beautiful, modern UI
+  * ✅ Direct offset marketplace
+  * ✅ Full history & achievements
+- Visual: Side-by-side comparison with checkmarks and X marks
+- Color: Gray for left, vibrant green for right
+
+## SLIDE 6: TECHNOLOGY & INNOVATION
+Create a technical architecture slide:
+- Heading: "Built with Modern Technology"
+- Tech Stack in 3 columns:
+  * Frontend: React 18, TypeScript, Vite, Tailwind CSS
+  * Features: Motion animations, Recharts, LocalStorage persistence
+  * UI/UX: Dark/light themes, Responsive design, 60fps animations
+- Innovation highlights:
+  * "Real-time calculations with EPA/IPCC emission factors"
+  * "Smart AI-powered recommendations"
+  * "Gamification: Achievements, streaks, challenges"
+- Visual: Tech stack logos arranged in modern grid
+- Color: Dark tech theme with green accents
+
+## SLIDE 7: MARKET OPPORTUNITY
+Create a business model slide:
+- Heading: "Sustainable Business Model"
+- Revenue streams in 4 boxes:
+  * 💰 Freemium: $4.99/month premium features
+  * 🌱 Offset Commission: 10-15% on carbon credits
+  * 🏢 B2B Licensing: $99/month per 10 employees
+  * 📊 Data Insights: Anonymous aggregate trends
+- Year 1 Projections:
+  * 50,000 active users
+  * $570,000 ARR
+  * 6M kg CO2 saved annually
+- Visual: Revenue pie chart and growth projection graph
+
+## SLIDE 8: SOCIAL IMPACT
+Create an impact-focused slide with large numbers:
+- Heading: "Making Real Impact"
+- Current metrics (simulated):
+  * "24,567" - Active Users
+  * "156,789 kg" - CO2 Saved Globally
+  * "8,432" - Trees Equivalent Planted
+  * "12.4 kg" - Average Monthly Footprint
+- Future vision box:
+  * "If 50,000 users reduce 10% each = 6M kg CO2/year"
+  * "Equivalent to 300,000 trees or 1,300 cars off the road"
+- Visual: Earth icon, tree icons, upward trending graph
+- Color: Vibrant green and blue (earth tones)
+
+## SLIDE 9: ROADMAP & FUTURE
+Create a timeline roadmap:
+- Heading: "Our Growth Vision"
+- 3 phases in horizontal timeline:
+  * Phase 1 (Months 1-3): Launch web app, reach 10K users, Product Hunt
+  * Phase 2 (Months 4-6): Mobile apps, Supabase backend, 50K users
+  * Phase 3 (Months 7-12): Corporate partnerships, IoT integration, 250K users
+- Long-term vision:
+  * "Become world's #1 carbon tracking platform"
+  * "Make carbon neutrality as common as checking your phone"
+- Visual: Timeline with milestone markers and icons
+- Color: Gradient showing progression (light to dark green)
+
+## SLIDE 10: CALL TO ACTION
+Create a powerful closing slide:
+- Heading: "Join the Movement"
+- Main message: "Together, we can make the planet healthier, one footprint at a time"
+- 3 action items:
+  * 🌍 "Try the app: [Demo URL]"
+  * 💚 "Follow our journey: @CarbonCutApp"
+  * 🤝 "Partner with us: team@carboncut.app"
+- Statistics:
+  * "Every calculation is a step toward sustainability"
+  * "Every reduction is a victory for our planet"
+  * "Every user is a climate champion"
+- Visual: Large CTA button, app QR code, team photo placeholder
+- Background: Inspiring nature/earth image with green overlay
+- Footer: "CarbonCut © 2025 - Making Carbon Neutrality Viral 🌍💚"
+
+---
+
+# DESIGN GUIDELINES FOR ALL SLIDES
+
+**Color Palette:**
+- Primary: Emerald Green (#10b981)
+- Secondary: Forest Green (#059669)
+- Accent: Light Green (#6ee7b7)
+- Dark: Gray 900 (#111827)
+- Light: White/Gray 50
+
+**Typography:**
+- Headings: Bold, modern sans-serif (Inter, Poppins)
+- Body: Clean, readable sans-serif
+- Numbers: Extra bold for statistics
+
+**Visual Style:**
+- Modern, clean, minimalist design
+- Use icons liberally (Lucide icon style)
+- Gradients for backgrounds
+- Card-based layouts
+- Ample white space
+- Professional yet friendly
+
+**Consistency:**
+- Use same color scheme across all slides
+- Consistent icon style
+- Same font family throughout
+- Aligned layouts
+- Progressive green theme
+
+**Data Visualization:**
+- Use charts for numbers (pie, bar, line)
+- Infographics over text
+- Visual comparisons
+- Progress indicators
+- Icons for concepts
+
+**Engagement:**
+- One main idea per slide
+- Large, readable text
+- Minimal bullet points (3-4 max)
+- High-contrast colors
+- Inspiring imagery
