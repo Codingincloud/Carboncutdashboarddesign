@@ -40,18 +40,18 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
         ? 'bg-gradient-to-br from-gray-900/80 to-gray-800/80 border-emerald-500/20'
         : 'bg-white border-emerald-200'
     }`}>
-      <h2 className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>Activity Tracker</h2>
+      <h2 className={`text-xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>Activity Tracker</h2>
       
       {/* Transport Section */}
       <div className={`mb-6 pb-6 border-b ${theme === 'dark' ? 'border-emerald-500/10' : 'border-gray-200'}`}>
         <div className="flex items-center gap-2 mb-4">
           <Car className="w-5 h-5 text-emerald-500" />
-          <h3 className={theme === 'dark' ? 'text-gray-200' : 'text-gray-800'}>Transport</h3>
+          <h3 className={`text-lg font-semibold ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Transport</h3>
         </div>
         
         <div className="space-y-4">
           <div>
-            <label htmlFor="car-km" className={`block text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <label htmlFor="car-km" className={`block text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
               Car (km driven)
             </label>
             <input
@@ -70,7 +70,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
           </div>
           
           <div>
-            <label htmlFor="public-transport-km" className={`block text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <label htmlFor="public-transport-km" className={`block text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
               Public Transport (km)
             </label>
             <input
@@ -94,7 +94,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
       <div className={`mb-6 pb-6 border-b ${theme === 'dark' ? 'border-emerald-500/10' : 'border-gray-200'}`}>
         <div className="flex items-center gap-2 mb-4">
           <Utensils className="w-5 h-5 text-emerald-500" />
-          <h3 className={theme === 'dark' ? 'text-gray-200' : 'text-gray-800'}>Food</h3>
+          <h3 className={`text-lg font-semibold ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Food</h3>
         </div>
         
         <div className="space-y-2">
@@ -115,7 +115,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
                 onChange={() => updateFood(option)}
                 className="w-4 h-4 text-emerald-500 focus:ring-emerald-500"
               />
-              <span className={theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}>
+              <span className={`font-medium ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>
                 {option === 'meat-heavy' ? 'Meat-heavy' : option.charAt(0).toUpperCase() + option.slice(1)}
               </span>
             </label>
@@ -127,7 +127,7 @@ export function InputCard({ footprintData, setFootprintData }: InputCardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <Home className="w-5 h-5 text-emerald-500" />
-          <h3 className={theme === 'dark' ? 'text-gray-200' : 'text-gray-800'}>Home Energy</h3>
+          <h3 className={`text-lg font-semibold ${theme === 'dark' ? 'text-white' : 'text-gray-800'}`}>Home Energy</h3>
         </div>
         
         <div className="grid grid-cols-3 gap-3">

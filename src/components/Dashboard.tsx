@@ -2,14 +2,19 @@ import { useState, useEffect } from 'react';
 import { InputCard } from './InputCard';
 import { ResultsCard } from './ResultsCard';
 import { FootprintData } from '../App';
-import { LogOut, Sun, Moon, TrendingDown, Users, Award, TreePine, DollarSign, Sparkles } from 'lucide-react';
+import { LogOut, Sun, Moon, TrendingDown, Users, Award, TreePine, Sparkles, LayoutDashboard, History, Lightbulb, ShoppingCart } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { AnimatedBackground } from './AnimatedBackground';
 import { StatsCounter } from './StatsCounter';
 import { AchievementBadge } from './AchievementBadge';
+import { HistoryChart } from './HistoryChart';
+import { GoalTracker } from './GoalTracker';
+import { SmartSuggestions } from './SmartSuggestions';
+import { CarbonOffsetMarketplace } from './CarbonOffsetMarketplace';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import confetti from 'canvas-confetti';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface DashboardProps {
   onLogout: () => void;
@@ -253,123 +258,167 @@ export function Dashboard({ onLogout }: DashboardProps) {
         </AnimatePresence>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Column - Input */}
-          <div className="lg:col-span-1">
-            <InputCard 
-              footprintData={footprintData}
-              setFootprintData={setFootprintData}
-            />
-            
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleCalculate}
-              className="w-full mt-6 bg-gradient-to-r from-emerald-500 to-green-500 text-white py-4 px-6 rounded-xl hover:shadow-2xl hover:shadow-emerald-500/50 transition-all"
-            >
-              <span className="flex items-center justify-center gap-2">
-                <Sparkles className="w-5 h-5" />
-                Calculate & Get AI Insights
-              </span>
-            </motion.button>
+        <Tabs defaultValue="calculator" className="w-full">
+          <TabsList className={`inline-flex h-auto w-auto items-center justify-center rounded-xl p-1 mb-6 ${
+            theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-100'
+          }`}>
+            <TabsTrigger value="calculator" className="gap-2 px-4 py-2">
+              <LayoutDashboard className="w-4 h-4" />
+              <span>Calculator</span>
+            </TabsTrigger>
+            <TabsTrigger value="history" className="gap-2 px-4 py-2">
+              <History className="w-4 h-4" />
+              <span>History</span>
+            </TabsTrigger>
+            <TabsTrigger value="tips" className="gap-2 px-4 py-2">
+              <Lightbulb className="w-4 h-4" />
+              <span>Tips</span>
+            </TabsTrigger>
+            <TabsTrigger value="offset" className="gap-2 px-4 py-2">
+              <ShoppingCart className="w-4 h-4" />
+              <span>Offset</span>
+            </TabsTrigger>
+          </TabsList>
 
-            {/* Achievements */}
-            {showResults && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`mt-6 p-4 rounded-2xl border backdrop-blur-xl ${
-                  theme === 'dark'
-                    ? 'bg-gradient-to-br from-gray-900/50 to-gray-800/50 border-emerald-500/20'
-                    : 'bg-gradient-to-br from-white to-gray-50 border-emerald-200'
-                }`}
-              >
-                <div className="flex items-center gap-2 mb-4">
-                  <Award className={`w-5 h-5 ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`} />
-                  <h3 className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>Achievements</h3>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  {achievements.map((achievement) => (
-                    <AchievementBadge key={achievement.type} {...achievement} />
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </div>
+          {/* Calculator Tab */}
+          <TabsContent value="calculator">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Left Column - Input */}
+              <div className="lg:col-span-1">
+                <InputCard 
+                  footprintData={footprintData}
+                  setFootprintData={setFootprintData}
+                />
+                
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={handleCalculate}
+                  className="w-full mt-6 bg-gradient-to-r from-emerald-500 to-green-500 text-white py-4 px-6 rounded-xl hover:shadow-2xl hover:shadow-emerald-500/50 transition-all font-semibold"
+                >
+                  <span className="flex items-center justify-center gap-2">
+                    <Sparkles className="w-5 h-5" />
+                    Calculate My Footprint
+                  </span>
+                </motion.button>
 
-          {/* Right Column - Results */}
-          <div className="lg:col-span-2 space-y-6">
-            <ResultsCard 
-              footprintData={footprintData}
-              showResults={showResults}
-            />
+                {/* Achievements */}
+                {showResults && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`mt-6 p-4 rounded-2xl border backdrop-blur-xl ${
+                      theme === 'dark'
+                        ? 'bg-gradient-to-br from-gray-900/50 to-gray-800/50 border-emerald-500/20'
+                        : 'bg-gradient-to-br from-white to-gray-50 border-emerald-200'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 mb-4">
+                      <Award className={`w-5 h-5 ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`} />
+                      <h3 className={`font-semibold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>Your Achievements</h3>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      {achievements.map((achievement) => (
+                        <AchievementBadge key={achievement.type} {...achievement} />
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </div>
 
-            {/* Comparison & Impact */}
-            {showResults && totalEmissions > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-4"
-              >
-                {/* Comparison */}
-                <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
-                  theme === 'dark'
-                    ? 'bg-gradient-to-br from-blue-900/20 to-indigo-900/20 border-blue-500/20'
-                    : 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200'
-                }`}>
-                  <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                    vs. Global Average
-                  </h4>
-                  <p className={`text-3xl mb-1 ${
-                    comparisonPercentage > 0 
-                      ? theme === 'dark' ? 'text-green-400' : 'text-green-600'
-                      : theme === 'dark' ? 'text-red-400' : 'text-red-600'
-                  }`}>
-                    {comparisonPercentage > 0 ? '↓' : '↑'} {Math.abs(comparisonPercentage)}%
-                  </p>
-                  <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
-                    {comparisonPercentage > 0 ? 'Better than average!' : 'Room for improvement'}
-                  </p>
-                </div>
+              {/* Right Column - Results */}
+              <div className="lg:col-span-2 space-y-6">
+                <ResultsCard 
+                  footprintData={footprintData}
+                  showResults={showResults}
+                />
 
-                {/* Trees */}
-                <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
-                  theme === 'dark'
-                    ? 'bg-gradient-to-br from-green-900/20 to-emerald-900/20 border-green-500/20'
-                    : 'bg-gradient-to-br from-green-50 to-emerald-50 border-green-200'
-                }`}>
-                  <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                    Trees to Offset
-                  </h4>
-                  <p className={`text-3xl mb-1 ${theme === 'dark' ? 'text-green-400' : 'text-green-600'}`}>
-                    {treesNeeded}
-                  </p>
-                  <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
-                    trees needed monthly
-                  </p>
-                </div>
+                {/* Comparison & Impact */}
+                {showResults && totalEmissions > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="grid grid-cols-1 md:grid-cols-3 gap-4"
+                  >
+                    {/* Comparison */}
+                    <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
+                      theme === 'dark'
+                        ? 'bg-gradient-to-br from-blue-900/20 to-indigo-900/20 border-blue-500/20'
+                        : 'bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200'
+                    }`}>
+                      <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                        vs. Global Average
+                      </h4>
+                      <p className={`text-3xl font-bold mb-1 ${
+                        comparisonPercentage > 0 
+                          ? theme === 'dark' ? 'text-green-400' : 'text-green-600'
+                          : theme === 'dark' ? 'text-red-400' : 'text-red-600'
+                      }`}>
+                        {comparisonPercentage > 0 ? '↓' : '↑'} {Math.abs(comparisonPercentage)}%
+                      </p>
+                      <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
+                        {comparisonPercentage > 0 ? 'Better than average!' : 'Room for improvement'}
+                      </p>
+                    </div>
 
-                {/* Savings */}
-                <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
-                  theme === 'dark'
-                    ? 'bg-gradient-to-br from-amber-900/20 to-yellow-900/20 border-amber-500/20'
-                    : 'bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-200'
-                }`}>
-                  <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                    Potential Savings
-                  </h4>
-                  <p className={`text-3xl mb-1 ${theme === 'dark' ? 'text-amber-400' : 'text-amber-600'}`}>
-                    ${costSavings}
-                  </p>
-                  <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
-                    per month vs. average
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </div>
-        </div>
+                    {/* Trees */}
+                    <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
+                      theme === 'dark'
+                        ? 'bg-gradient-to-br from-green-900/20 to-emerald-900/20 border-green-500/20'
+                        : 'bg-gradient-to-br from-green-50 to-emerald-50 border-green-200'
+                    }`}>
+                      <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                        Trees to Offset
+                      </h4>
+                      <p className={`text-3xl font-bold mb-1 ${theme === 'dark' ? 'text-green-400' : 'text-green-600'}`}>
+                        {treesNeeded}
+                      </p>
+                      <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
+                        trees needed monthly
+                      </p>
+                    </div>
+
+                    {/* Savings */}
+                    <div className={`p-6 rounded-2xl border backdrop-blur-xl ${
+                      theme === 'dark'
+                        ? 'bg-gradient-to-br from-amber-900/20 to-yellow-900/20 border-amber-500/20'
+                        : 'bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-200'
+                    }`}>
+                      <h4 className={`text-sm mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                        Potential Savings
+                      </h4>
+                      <p className={`text-3xl font-bold mb-1 ${theme === 'dark' ? 'text-amber-400' : 'text-amber-600'}`}>
+                        ${costSavings}
+                      </p>
+                      <p className={`text-xs ${theme === 'dark' ? 'text-gray-500' : 'text-gray-600'}`}>
+                        per month vs. average
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* History Tab */}
+          <TabsContent value="history">
+            <div className="space-y-6">
+              <HistoryChart currentEmissions={totalEmissions} />
+              <GoalTracker currentEmissions={totalEmissions} />
+            </div>
+          </TabsContent>
+
+          {/* Tips Tab */}
+          <TabsContent value="tips">
+            <SmartSuggestions footprintData={footprintData} totalEmissions={totalEmissions} />
+          </TabsContent>
+
+          {/* Offset Tab */}
+          <TabsContent value="offset">
+            <CarbonOffsetMarketplace totalEmissions={totalEmissions} />
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );

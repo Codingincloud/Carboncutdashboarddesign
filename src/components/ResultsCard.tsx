@@ -114,7 +114,7 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
         ? 'bg-gradient-to-br from-gray-900/80 to-gray-800/80 border-emerald-500/20'
         : 'bg-white border-emerald-200'
     }`}>
-      <h2 className={theme === 'dark' ? 'text-white' : 'text-gray-900'}>My Daily Footprint &amp; Analysis</h2>
+      <h2 className={`text-xl font-bold mb-6 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>My Daily Footprint &amp; Analysis</h2>
       
       {/* Total Emissions with Impact Rating */}
       <div className={`border rounded-xl p-6 mb-6 ${
@@ -136,7 +136,7 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       
       {/* Bar Chart Breakdown */}
       <div className="mb-6">
-        <h3 className={`text-sm mb-4 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>Emissions Breakdown</h3>
+        <h3 className={`text-sm font-semibold mb-4 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>Emissions Breakdown</h3>
         <div className={`border rounded-xl p-4 ${
           theme === 'dark'
             ? 'bg-gray-950/50 border-emerald-500/10'
@@ -188,7 +188,7 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       
       {/* Detailed Breakdown */}
       <div className="space-y-3 mb-6">
-        <h3 className={`text-sm mb-3 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>Detailed Breakdown</h3>
+        <h3 className={`text-sm font-semibold mb-3 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>Detailed Breakdown</h3>
         
         <div className={`flex justify-between items-center p-3 border rounded-xl ${
           theme === 'dark'
@@ -222,7 +222,7 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
       <div>
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="w-5 h-5 text-emerald-500" />
-          <h3 className={`text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>Personalized AI Insights</h3>
+          <h3 className={`text-sm font-semibold ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>Personalized AI Insights</h3>
         </div>
         <div className={`border rounded-xl p-4 ${
           theme === 'dark'
@@ -231,8 +231,8 @@ export function ResultsCard({ footprintData, showResults }: ResultsCardProps) {
         }`}>
           <ul className="space-y-3">
             {aiInsights.map((insight, index) => (
-              <li key={index} className={`flex gap-3 text-sm ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                <span className="text-emerald-500 flex-shrink-0">•</span>
+              <li key={index} className={`flex gap-3 text-sm ${theme === 'dark' ? 'text-gray-200' : 'text-gray-700'}`}>
+                <span className="text-emerald-500 flex-shrink-0 font-bold">•</span>
                 <span>{insight}</span>
               </li>
             ))}
