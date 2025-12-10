@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import { InputCard } from './InputCard';
 import { ResultsCard } from './ResultsCard';
 import { FootprintData } from '../App';
-import { LogOut, Sun, Moon, TrendingDown, Users, Award, TreePine, Sparkles, LayoutDashboard, History, Lightbulb, ShoppingCart } from 'lucide-react';
+import { LogOut, Sun, Moon, TrendingDown, Users, Award, TreePine, Sparkles, LayoutDashboard, History, Lightbulb, ShoppingCart, Zap } from 'lucide-react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+import { calculateTotalEmissions, validateFootprintData } from '../utils/calculations';
 import { useTheme } from '../contexts/ThemeContext';
 import { AnimatedBackground } from './AnimatedBackground';
 import { StatsCounter } from './StatsCounter';
@@ -22,7 +24,7 @@ interface DashboardProps {
 
 export function Dashboard({ onLogout }: DashboardProps) {
   const { theme, toggleTheme } = useTheme();
-  const [footprintData, setFootprintData] = useState<FootprintData>({
+  const [footprintData, setFootprintData] = useLocalStorage<FootprintData>('carboncut-footprint', {
     transport: {
       carKm: 0,
       publicTransportKm: 0,
@@ -31,9 +33,11 @@ export function Dashboard({ onLogout }: DashboardProps) {
     homeEnergy: '',
   });
 
-  const [showResults, setShowResults] = useState(false);
-  const [totalEmissions, setTotalEmissions] = useState(0);
+  const [showResults, setShowResults] = useLocalStorage('carboncut-show-results', false);
+  const [totalEmissions, setTotalEmissions] = useLocalStorage('carboncut-total-emissions', 0);
+  const [emissionHistory, setEmissionHistory] = useLocalStorage<Array<{date: string, emissions: number}>>('carboncut-history', []);
   const [showStats, setShowStats] = useState(true);
+  const [isCalculating, setIsCalculating] = useState(false);
 
   // Global stats (simulated)
   const globalStats = {
@@ -44,45 +48,72 @@ export function Dashboard({ onLogout }: DashboardProps) {
   };
 
   const handleCalculate = () => {
-    // Calculate total
-    const carEmissions = footprintData.transport.carKm * 0.2;
-    const publicTransportEmissions = footprintData.transport.publicTransportKm * 0.05;
-    const transportTotal = carEmissions + publicTransportEmissions;
-    
-    const foodEmissions = {
-      'meat-heavy': 7,
-      'vegetarian': 3,
-      'vegan': 1,
-      '': 0,
-    }[footprintData.food] || 0;
-    
-    const energyEmissions = {
-      'low': 3,
-      'medium': 6,
-      'high': 12,
-      '': 0,
-    }[footprintData.homeEnergy] || 0;
-    
-    const total = transportTotal + foodEmissions + energyEmissions;
-    setTotalEmissions(total);
-    setShowResults(true);
-
-    // Show celebration if low footprint
-    if (total < 5 && total > 0) {
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#10b981', '#34d399', '#6ee7b7'],
+    // Validate input
+    const validation = validateFootprintData(footprintData);
+    if (!validation.isValid) {
+      validation.errors.forEach(error => {
+        toast.error('Validation Error', { description: error });
       });
-      toast.success('Amazing! Your carbon footprint is excellent!', {
-        description: 'You\'re making a real difference for our planet! 🌍',
-      });
-    } else if (total > 0) {
-      toast.success('Calculation complete!', {
-        description: 'Check out your personalized insights below.',
-      });
+      return;
     }
+
+    setIsCalculating(true);
+    
+    // Simulate loading for better UX
+    setTimeout(() => {
+      // Calculate total using utility function
+      const total = calculateTotalEmissions(footprintData);
+      setTotalEmissions(total);
+      setShowResults(true);
+
+      // Save to history
+      const today = new Date().toISOString().split('T')[0];
+      const existingEntryIndex = emissionHistory.findIndex(entry => entry.date === today);
+      
+      if (existingEntryIndex >= 0) {
+        // Update existing entry
+        const newHistory = [...emissionHistory];
+        newHistory[existingEntryIndex] = { date: today, emissions: total };
+        setEmissionHistory(newHistory);
+      } else {
+        // Add new entry
+        setEmissionHistory([...emissionHistory, { date: today, emissions: total }].slice(-365)); // Keep last year
+      }
+
+      setIsCalculating(false);
+
+      // Show celebration if low footprint
+      if (total < 5 && total > 0) {
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#10b981', '#34d399', '#6ee7b7'],
+        });
+        toast.success('Amazing! Your carbon footprint is excellent!', {
+          description: 'You\'re making a real difference for our planet! 🌍',
+        });
+      } else if (total > 0) {
+        toast.success('Calculation complete!', {
+          description: 'Check out your personalized insights below.',
+        });
+      }
+    }, 500);
+  };
+
+  // Example data function
+  const fillExampleData = () => {
+    setFootprintData({
+      transport: {
+        carKm: 100,
+        publicTransportKm: 50,
+      },
+      food: 'vegetarian',
+      homeEnergy: 'medium',
+    });
+    toast.info('Example data loaded!', {
+      description: 'Click Calculate to see realistic results.',
+    });
   };
 
   // Check for achievements
@@ -290,17 +321,45 @@ export function Dashboard({ onLogout }: DashboardProps) {
                   setFootprintData={setFootprintData}
                 />
                 
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={handleCalculate}
-                  className="w-full mt-6 bg-gradient-to-r from-emerald-500 to-green-500 text-white py-4 px-6 rounded-xl hover:shadow-2xl hover:shadow-emerald-500/50 transition-all font-semibold"
-                >
-                  <span className="flex items-center justify-center gap-2">
-                    <Sparkles className="w-5 h-5" />
-                    Calculate My Footprint
-                  </span>
-                </motion.button>
+                <div className="mt-6 flex gap-3">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={handleCalculate}
+                    disabled={isCalculating}
+                    className={`flex-1 bg-gradient-to-r from-emerald-500 to-green-500 text-white py-4 px-6 rounded-xl hover:shadow-2xl hover:shadow-emerald-500/50 transition-all font-semibold ${
+                      isCalculating ? 'opacity-50 cursor-not-allowed' : ''
+                    }`}
+                  >
+                    <span className="flex items-center justify-center gap-2">
+                      {isCalculating ? (
+                        <>
+                          <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                          Calculating...
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-5 h-5" />
+                          Calculate My Footprint
+                        </>
+                      )}
+                    </span>
+                  </motion.button>
+                  
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={fillExampleData}
+                    className={`px-6 py-4 rounded-xl border-2 font-semibold transition-all ${
+                      theme === 'dark'
+                        ? 'bg-gray-800/50 border-emerald-500/50 text-emerald-400 hover:bg-gray-800 hover:border-emerald-500'
+                        : 'bg-white border-emerald-200 text-emerald-600 hover:border-emerald-400'
+                    }`}
+                    title="Try with example data"
+                  >
+                    <Zap className="w-5 h-5" />
+                  </motion.button>
+                </div>
 
                 {/* Achievements */}
                 {showResults && (

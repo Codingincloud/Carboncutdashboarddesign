@@ -2,7 +2,8 @@ import { motion } from 'motion/react';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, BarChart, Bar } from 'recharts';
 import { useTheme } from '../contexts/ThemeContext';
 import { TrendingDown, Calendar } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 interface HistoryChartProps {
   currentEmissions: number;
@@ -11,12 +12,32 @@ interface HistoryChartProps {
 export function HistoryChart({ currentEmissions }: HistoryChartProps) {
   const { theme } = useTheme();
   const [chartType, setChartType] = useState<'line' | 'area' | 'bar'>('area');
+  const [emissionHistory] = useLocalStorage<Array<{date: string, emissions: number}>>('carboncut-history', []);
 
-  // Generate realistic historical data
+  // Generate chart data from real history or mock data
   const generateHistoricalData = () => {
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const data = [];
     
+    // If we have real history data, use it
+    if (emissionHistory.length > 0) {
+      const chartData = emissionHistory.map(entry => {
+        const date = new Date(entry.date);
+        const monthName = months[date.getMonth()];
+        const day = date.getDate();
+        
+        return {
+          month: `${monthName} ${day}`,
+          emissions: Number(entry.emissions.toFixed(2)),
+          target: 10,
+          saved: Math.max(0, 15 - entry.emissions).toFixed(2),
+        };
+      }).slice(-30); // Last 30 entries
+      
+      return chartData;
+    }
+    
+    // Otherwise use mock data
+    const data = [];
     for (let i = 0; i < 12; i++) {
       const baseValue = 15 + Math.random() * 5;
       const trend = (12 - i) * 0.5; // Decreasing trend
@@ -30,7 +51,7 @@ export function HistoryChart({ currentEmissions }: HistoryChartProps) {
       });
     }
     
-    // Add current month
+    // Add current month if available
     if (currentEmissions > 0) {
       data.push({
         month: 'Current',
